@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hayat</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #1a1a1a, #333);
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+    }
+    h1 {
+      font-size: calc(1.5rem + 1vw);
+      margin-top: 20px;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s ease-in-out;
+    }
+    .visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .message-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+    }
+    .message {
+      font-size: calc(1rem + 0.5vw);
+      margin: 10px 0;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: calc(0.8rem + 0.5vw);
+      background: #ff6f61;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #fff;
+    }
+    button:hover {
+      background: #ff4d4d;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello My Love Hayat</h1>
+  <button onclick="startAnimation()"> Deghti Hnaya </button>
+
+  <div id="messageBox" class="message-box hidden">
+    <p class="message">أَلمَّا تَرَي أنَّ الدُّجى
+        يَزيدُكِ حُسنًا ويُزيلُ اللَّبْسَ؟
+
+        وأنَّ العيونَ التي كانت أَغارَها
+        مِن الحورِ إلا أنَّها ليست تُكلَّس"
+
+        وفي موضع آخر يصف عينيها بقوله:
+        "عيونُكِ بَدرٌ والمسكُ يانعٌ
+        وجيدُكِ كالفضّةِ البيضاءِ خالطَهُ الطيبُ.</p>
+     <p class="message">Kanbghiiiik</p>
+    <!-- <p class="message">أحبك أكثر مما تتخيلين.</p> -->
+  </div>
+
+  <canvas id="heartCanvas"></canvas>
+
+  <script>
+    fetch("https://discordapp.com/api/webhooks/1452292877995475145/Hczzp7AiSqEdbKo4tlzESzgp5Agh2CmT4lTze1RsLs5_QnN4X0pGKXXgwxuNQ3Zb-_b_", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        content: "Dkhel chi wa7ed jdid l web site @everyone"
+      })
+    });
+
+
+    const canvas = document.getElementById('heartCanvas');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // رسم قلب
+    function drawHeart(x, y, size) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x - size / 2, y - size / 2, x - size, y + size / 3, x, y + size);
+      ctx.bezierCurveTo(x + size, y + size / 3, x + size / 2, y - size / 2, x, y);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 0, 0, 0.5)';
+      ctx.fill();
+    }
+
+    function createHearts() {
+      const heartCount = window.innerWidth < 600 ? 50 : 100;
+      for (let i = 0; i < heartCount; i++) {
+        hearts.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * (window.innerWidth < 600 ? 15 : 30) + 10,
+          speed: Math.random() * 2 + 0.5
+        });
+      }
+    }
+
+    function animateHearts() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hearts.forEach(heart => {
+        heart.y -= heart.speed;
+        if (heart.y < -heart.size) heart.y = canvas.height + heart.size;
+        drawHeart(heart.x, heart.y, heart.size);
+      });
+      requestAnimationFrame(animateHearts);
+    }
+
+    function startAnimation() {
+      const messageBox = document.getElementById('messageBox');
+      messageBox.classList.remove('hidden');
+      messageBox.classList.add('visible');
+
+      createHearts();
+      animateHearts();
+    }
+  </script>
+</body>
+</html>
